@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local binaries & runtime artifacts
+bin/
+_ps_acr_previews/
+qa_overview/
+*.log
+
+# Personal taste profile (keep taste_profile.example.json tracked)
+skill/taste_profile.json
+taste_profile.json
+
+# Photography RAW / large media & sidecar backups
+*.CR2
+*.CR3
+*.ARW
+*.NEF
+*.RAF
+*.ORF
+*.RW2
+*.PEF
+*.DNG
+*.PSD
+*.PSB
+*.TIF
+*.TIFF
+*.xmp.orig.bak
+*.dng.orig.bak
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

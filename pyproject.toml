@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photoshop-acr-mcp"
+version = "2.2.0"
+description = "Windows-native MCP Server & Agent Skill bridging universal RAW perception, lossless Adobe Camera Raw XMP grading, and non-destructive Photoshop retouching."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["mcp", "photoshop", "camera-raw", "acr", "xmp", "photography", "raw", "ai-agent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Graphics :: Editors",
+]
+dependencies = [
+  "mcp>=1.2.0",
+  "pillow>=10.0.0",
+  "numpy>=1.24.0",
+  "lxml>=5.0.0",
+  "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+raw = ["rawpy>=0.21.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+photoshop-acr-mcp = "photoshop_acr_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

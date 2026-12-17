@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "photoshop-acr": {
+      "command": "python",
+      "args": [
+        "-u",
+        "-B",
+        "-m",
+        "photoshop_acr_mcp.server"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PS_ACR_EXIFTOOL_PATH": "",
+        "PS_ACR_WORK_DIR": ""
+      }
+    }
+  }
+}

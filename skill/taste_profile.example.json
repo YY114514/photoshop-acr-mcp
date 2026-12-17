@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.2",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "owner_note": "Personal photography taste profile template. Copy this file to taste_profile.json next to SKILL.md and let the agent evolve it from your post-review feedback.",
+  "global_preferences": {
+    "tone_philosophy": "Natural, restrained, timeless with airy breathing room; prefer 20% less grading over harsh HDR or digital plastic look",
+    "proactive_masking": "Proactive local masking: never rely solely on global sliders; automatically apply non-destructive Photoshop masks (AI Subject/Sky, 16-bit gradients, halo-free luminosity masks, Color Range, and boolean ops) whenever subject/background separation or tonal isolation improves depth",
+    "shadows_style": "Preserve clean shadow detail and breathing room; avoid large crushed black blocks or muddy gray haze",
+    "highlights_style": "Smooth highlight roll-off; never allow hard clipped white bands",
+    "skin_tone_protection": "Strict skin-tone protection in portraits: lock orange/red hue shifts to subtle ranges and keep natural skin texture",
+    "vignette_preference": "Subtle or none by default (PostCropVignetteAmount -15..0 with feather 65..85)",
+    "grain_preference": "Restrained by style (film/street GrainAmount 10..25, fine size 20..35; modern/portrait 0..10)",
+    "sharpening_and_clarity": "Restrained clarity and sharpening; portraits use SharpenEdgeMasking >= 45 to prevent hair/edge halos"
+  },
+  "scene_presets": {
+    "portrait": {
+      "preferred_profile": "Adobe Portrait",
+      "notes": "Clean natural skin tones, gentle shadow lift, avoid positive Clarity, subtle background darkening (-0.3 to -0.5 EV)"
+    },
+    "street": {
+      "preferred_profile": "Adobe Color",
+      "notes": "Focus on light/shadow contrast and warm-cool separation; clean distracting edge clutter while keeping shadow texture"
+    },
+    "landscape": {
+      "preferred_profile": "Adobe Landscape",
+      "notes": "Keep local sky darkening strictly within -0.3 to -0.7 EV (and skip if sky is not clipped); prevent blue/green oversaturation"
+    },
+    "night": {
+      "preferred_profile": "Adobe Neutral",
+      "notes": "Protect neon/sign highlights, keep shadows clean with moderate color/luma denoising, avoid over-lifting noisy darks"
+    },
+    "japanese_airy": {
+      "preferred_profile": "Adobe Color",
+      "notes": "Bright, airy, low-contrast pastel feel (Contrast -6..-12, Shadows +45..+65, Highlights -45..-80). Keep skies clean blue without cyan-green cast (HueAdjustmentBlue -6..-3, BlueHue -4..-2, ColorGradeShadowHue 212..216, MidtoneSat 0); soften foliage (SaturationAdjustmentGreen -14..-18, Luminance +14..+18); no vignette."
+    }
+  },
+  "avoid_list": [
+    "No heavy muddy vignettes darkening the corners",
+    "No clipped neon-green foliage or over-saturated purple/cyan-black skies",
+    "No cyan-green cast on airy skies from stacking negative blue hue + cyan shadow grading",
+    "No mechanical negative sky exposure when original sky has zero highlight clipping (p99 < 235)",
+    "No harsh HDR edge halos around subjects, trees, or skylines",
+    "No greenish, muddy, or waxy skin tones",
+    "No dead white highlight blocks or large crushed black shadows"
+  ],
+  "feedback_history": [
+    {
+      "date": "2026-01-01",
+      "scene": "global",
+      "user_feedback": "Baseline aesthetic: natural, restrained, non-AI photography look.",
+      "actionable_rule": "Every output must pass the 4-point Anti-AI Check; pull back adjustment intensity by 20-30% whenever a first draft looks over-processed."
+    }
+  ]
+}
